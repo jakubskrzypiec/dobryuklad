@@ -31,10 +31,22 @@ const gallery=fs.readFileSync(path.join(root,'projekty.html'),'utf8');
 assert.equal((gallery.match(/class="gallery-card client-gallery-card"/g)||[]).length,13);
 for(const p of projects)assert.ok(gallery.includes('projekt.html?id='+p.id));
 assert.ok(!gallery.includes('data-gallery-style'),'No inferred style classifications');
-assert.ok(!fs.readFileSync(path.join(root,'realizacje.html'),'utf8').includes('class="gallery-card'),'No visualizations passed off as completed interiors');
+const realized=JSON.parse(fs.readFileSync('references/realizations-20261201.json','utf8'));
+const realizedHTML=fs.readFileSync(path.join(root,'realizacje.html'),'utf8');
+assert.equal(context.window.CLIENT_REALIZATIONS.length,6);
+assert.equal(realized.realizations.reduce((n,p)=>n+p.images.length,0),245);
+assert.equal((realizedHTML.match(/class="gallery-card client-gallery-card"/g)||[]).length,6);
+assert.ok(!realizedHTML.includes('client-realizations-empty'));
+const photoPaths=new Set();
+for(const p of realized.realizations){
+ assert.ok(realizedHTML.includes('typ=realizacje&amp;id='+p.id));
+ const folders=new Set(p.images.map(f=>f.src.split('/')[2]));assert.equal(folders.size,1);
+ for(const f of p.images){assert.match(f.src,/^assets\/client\/realization-\d{2}\/\d{3}\.webp$/);assert.ok(!photoPaths.has(f.src));photoPaths.add(f.src);const b=fs.readFileSync(path.join(root,f.src));assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(b.readUInt32LE(4)+8,b.length);assert.ok(Math.max(f.width,f.height)<=2400);}
+}
+assert.ok(!/sourceName|Jagoszewskiego|4A-10|15B-10|6-23/.test(JSON.stringify(realized)),'Do not publish private unit addresses from source filenames');
 for(const n of ['index','o-nas','portfolio','projekty','realizacje','projekt']){
  const html=fs.readFileSync(`dist/${n}.html`,'utf8');assert.ok(html.includes('<base href="./wersja-2d/">'));
  assert.ok(html.includes('client-materials.css?v=20261125'));
 }
 assert.ok(!/download_url|oaiusercontent|[?&]sig=/.test(JSON.stringify(source)),'No signed access links published');
-console.log('PASS: 13 separate project galleries, 347 intact visualization files, 10 team photos, 8 named portraits, root routes and original walkthrough retained.');
+console.log('PASS: 13 project galleries with 347 visualizations, 6 realization galleries with 245 photographs, 10 team photos, intact assets and separate project/realization routes.');

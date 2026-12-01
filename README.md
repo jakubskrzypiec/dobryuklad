@@ -1,3 +1,5 @@
+**Realizacje — 1 grudnia 2026:** dodano sześć galerii rzeczywistych realizacji (245 różnych fotografii z 248 przesłanych plików), wyszukiwanie i powiększanie zdjęć. W portfolio oraz karuzeli głównej są teraz fotografie studia. Wizualizacje pozostają w oddzielnej części Projekty. [Inwentarz realizacji](references/realizations-20261201.json).
+
 **Materiały studia — 25 listopada 2026:** zachowana zaakceptowana jasna wersja ze spacerem. Dodano dwa zdjęcia grupowe i osiem podpisanych portretów (w tym portret Sandry w sekcji założycielki), zdjęcie zespołu na głównej oraz 13 projektów z 347 unikalnymi wizualizacjami, filtrami i powiększaniem. Cztery identyczne kopie pominięto w galeriach. Folder REALIZACJE był pusty — wizualizacje są opisane jako projekty. [Inwentarz materiałów i źródeł](references/client-materials-20261125.json). Oryginały przeskalowano bez filtrów kolorystycznych, kadry w pełnych galeriach zachowują proporcje.
 
 [Wersja 2D — aktualnie poprawiany projekt](https://jakubskrzypiec.github.io/dobryuklad/wersja-2d/) — osobny podgląd oparty na wersji ze screena.

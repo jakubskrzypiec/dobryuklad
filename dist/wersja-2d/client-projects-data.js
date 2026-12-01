@@ -2200,3 +2200,1292 @@ window.CLIENT_PROJECTS = [
     "cover": 0
   }
 ];
+
+/* Completed studio interiors — photographs supplied 2026-12-01. */
+window.CLIENT_REALIZATIONS = [
+  {
+    "id": "pruszcz-gdanski",
+    "title": "Pruszcz Gdański",
+    "location": "Pruszcz Gdański",
+    "category": "realizacje",
+    "images": [
+      {
+        "src": "assets/client/realization-01/000.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/001.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/002.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/003.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/004.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/005.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/006.webp",
+        "width": 1364,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/007.webp",
+        "width": 1364,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/008.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/009.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/010.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/011.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/012.webp",
+        "width": 2048,
+        "height": 1377
+      },
+      {
+        "src": "assets/client/realization-01/013.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/014.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/015.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/016.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/017.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/018.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/019.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/020.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/021.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/022.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/024.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/025.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/026.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/027.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/028.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/029.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/030.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/031.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/032.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/033.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/034.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/035.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/036.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/037.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/038.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/039.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/040.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/041.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/042.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/043.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/044.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/045.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/046.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/047.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/048.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/049.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/050.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/051.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/052.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/053.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/054.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/055.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/056.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/057.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/058.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/059.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-01/060.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/061.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/062.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/063.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/064.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/065.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/066.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/067.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/068.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/069.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/070.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-01/071.webp",
+        "width": 2048,
+        "height": 1365
+      }
+    ],
+    "cover": 0,
+    "credit": "Dariusz Jarzabek"
+  },
+  {
+    "id": "poznan",
+    "title": "Poznań",
+    "location": "Poznań",
+    "category": "realizacje",
+    "images": [
+      {
+        "src": "assets/client/realization-02/005.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/000.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/001.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/002.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/003.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/004.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/006.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/007.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/008.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/009.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/010.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/011.webp",
+        "width": 1367,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/012.webp",
+        "width": 1366,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/013.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/014.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/015.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/016.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/017.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/018.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/019.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/020.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/022.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/023.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/024.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/025.webp",
+        "width": 2048,
+        "height": 1366
+      },
+      {
+        "src": "assets/client/realization-02/026.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/027.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/028.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/029.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/030.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/031.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/032.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/033.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-02/034.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/035.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/036.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-02/037.webp",
+        "width": 1365,
+        "height": 2048
+      }
+    ],
+    "cover": 0,
+    "credit": null
+  },
+  {
+    "id": "koszalin",
+    "title": "Koszalin",
+    "location": "Koszalin",
+    "category": "realizacje",
+    "images": [
+      {
+        "src": "assets/client/realization-03/000.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/001.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/002.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/003.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/004.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/005.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/006.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/007.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/008.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/009.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/010.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/011.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/012.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/013.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/014.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/015.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/016.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/017.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/018.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/019.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/020.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/021.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/022.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/023.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/024.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/025.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/026.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/027.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/028.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/029.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/030.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/031.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/032.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/033.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/034.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/035.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/036.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/037.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/038.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/039.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/040.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/041.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/042.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/043.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/044.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/045.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/046.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/047.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/048.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/049.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/050.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/051.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/052.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/053.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/054.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-03/055.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-03/056.webp",
+        "width": 2048,
+        "height": 1365
+      }
+    ],
+    "cover": 0,
+    "credit": null
+  },
+  {
+    "id": "diament-mielno",
+    "title": "Diament Mielno",
+    "location": "Mielno",
+    "category": "realizacje",
+    "images": [
+      {
+        "src": "assets/client/realization-04/008.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/000.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/001.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/002.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/003.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/004.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-04/006.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/007.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/009.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/010.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/011.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/012.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/013.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/014.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/015.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/016.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/017.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/018.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/019.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/020.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/021.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/022.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/023.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/024.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-04/025.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/026.webp",
+        "width": 2048,
+        "height": 1365
+      },
+      {
+        "src": "assets/client/realization-04/027.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-04/028.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-04/029.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-04/030.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-04/031.webp",
+        "width": 1365,
+        "height": 2048
+      },
+      {
+        "src": "assets/client/realization-04/032.webp",
+        "width": 1365,
+        "height": 2048
+      }
+    ],
+    "cover": 0,
+    "credit": null
+  },
+  {
+    "id": "hallera-koszalin",
+    "title": "Hallera, Koszalin",
+    "location": "Koszalin",
+    "category": "realizacje",
+    "images": [
+      {
+        "src": "assets/client/realization-05/000.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/001.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/002.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/003.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/004.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/005.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/006.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/007.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/008.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/009.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/010.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/011.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/012.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/013.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/014.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/015.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/016.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/017.webp",
+        "width": 2400,
+        "height": 1601
+      },
+      {
+        "src": "assets/client/realization-05/018.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/019.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/020.webp",
+        "width": 2400,
+        "height": 1601
+      },
+      {
+        "src": "assets/client/realization-05/021.webp",
+        "width": 2400,
+        "height": 1601
+      },
+      {
+        "src": "assets/client/realization-05/022.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/023.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/024.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/025.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/026.webp",
+        "width": 1599,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/027.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/028.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/029.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-05/030.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-05/031.webp",
+        "width": 1600,
+        "height": 2400
+      }
+    ],
+    "cover": 0,
+    "credit": null
+  },
+  {
+    "id": "akcja-stylizacja",
+    "title": "Akcja Stylizacja",
+    "location": null,
+    "category": "realizacje",
+    "images": [
+      {
+        "src": "assets/client/realization-06/004.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-06/000.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/001.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/002.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-06/003.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-06/005.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/006.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/007.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/008.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/009.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/010.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-06/011.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/012.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/013.webp",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "assets/client/realization-06/014.webp",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "assets/client/realization-06/015.webp",
+        "width": 2400,
+        "height": 1600
+      }
+    ],
+    "cover": 0,
+    "credit": "Wymierna"
+  }
+];
