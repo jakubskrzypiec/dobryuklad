@@ -1,4 +1,12 @@
-# Spacer na piętro — wersja 2D, v3
+# Spacer po wnętrzu klientki — aktywna wersja v4
+
+Aktualny spacer korzysta z zaakceptowanego filmu Kling `kling_20261208_VIDEO_Image1___e_1654_0.mp4`: 1920 × 1080, 24 fps, 721 klatek, 30,041667 s. Materiał powstał na podstawie sześciu kadrów wnętrza przekazanych przez klientkę. Trasa prowadzi od holu przy schodach przez jadalnię do salonu. Audio nie jest wykorzystywane. Ostatnia klatka jest zarazem hero; na początku pozostaje centralne logo i „Scroll down”.
+
+Przygotowanie: `node scripts/prepare-client-walk.cjs <lokalny-plik.mp4>`. Aktywne pliki: `dist/wersja-2d/assets/entrance-client-v4/`. Oba profile zachowują 721 oryginalnych klatek, WebP 86, paczki po 48 obrazów. Nie stosujemy interpolacji ani zmiany kolorów. Obszar źródła 1920 × 940 zaczyna się 64 piksele od góry, dzięki czemu narożne oznaczenia pozostają poza kadrem. Paczki mają techniczne dopełnienie do 1080 pikseli; odtwarzacz pomija dolne 140 pikseli. Plakaty mają 1920 × 940, identyczny kadr jak canvas. Profil mobilny korzysta ze stałego środkowego kadru szerokości 608 pikseli.
+
+Pozostają sterowanie scrollem w obie strony, buforowanie na żądanie, ograniczona pamięć bitmap, statyczny fallback i dwie wysokości ekranu zatrzymania na końcowym hero. Nawigacja jest dostępna od początku. Zmiana obejmuje główny adres i `/wersja-2d/`; wersje archiwalne zachowują poprzednie obrazy.
+
+## Archiwum: spacer na piętro v3
 
 Źródło użytkownika: `D:/pobrane/kling_20261106_VIDEO_Create_a_3_2118_0.mp4`. 1920 × 1080, 24 fps, 721 klatek, 30,041667 s, oryginalny MP4 59,8 MB. Bez zmiany barw, interpolacji ani wyostrzania. Audio nie jest wykorzystywane. Starszy spacer można odzyskać z commita `056c6df`.
 

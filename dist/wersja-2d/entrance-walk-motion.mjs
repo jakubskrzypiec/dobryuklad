@@ -1,6 +1,6 @@
 export const FRAME_COUNT = 721;
 export const HOLD_RATIO = 2 / 9;
-export const CROP_BOTTOM = 76;
+export const CROP_BOTTOM = 140;
 export function frameAtProgress(progress, count = FRAME_COUNT) {
   return Math.max(0, Math.min(count - 1, progress / (1 - HOLD_RATIO) * (count - 1)));
 }

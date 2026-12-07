@@ -4,6 +4,8 @@
 
 [Wersja 2D — aktualnie poprawiany projekt](https://jakubskrzypiec.github.io/dobryuklad/wersja-2d/) — osobny podgląd oparty na wersji ze screena.
 
+**Aktualny spacer v4:** zaakceptowany film `kling_20261208_VIDEO_Image1___e_1654_0.mp4`, wygenerowany z kadrów klientki, zastępuje wcześniejszy spacer na głównym adresie oraz `/wersja-2d/`. 721 klatek, 24 fps, osobne paczki komputer/telefon, buforowanie na żądanie. Po holu, jadalni i salonie ostatni kadr pozostaje jako hero z tekstem i przyciskami, zatrzymane na dwie wysokości ekranu. Nawigacja dostępna od początku. Bez zmiany barw; oznaczenia w narożnikach poza kadrem. [Przygotowanie i parametry](references/ENTRANCE_WALK.md). Opisy spaceru na piętro poniżej dotyczą poprzedniego materiału.
+
 **Wykończenie wejścia v4:** większe logo z miękką poświatą, „Scroll down”, krótki tekst i sociale w lewym dolnym rogu; kadr przycięty o dolne 76 px bez widocznego watermarku. Łagodniejsze przyspieszanie i hamowanie kamery, dwukrotnie dłuższy odcinek końcowego hero. Przyciski końcowe są przy dolnej krawędzi, w kolorze beżu i grafitu.
 
 Wersja 2D ma nowe naturalne kadry w ciemniejszej palecie studia, jedno wspólne hero wszystkich podstron, nowe przerywniki z niezależnym ruchem cieni liści, jednolite przyciski bez tekstur i strzałek oraz białe płaskie karty oferty bez ilustracji. Paleta materiałów: biel, czerń, grafit, taupe i beż; bez filtrów monochromatycznych. [Cztery finalne obrazy i prompty imagegen](references/STUDIO_REFRESH_IMAGES_V2.md). Generator wcześniejszego odświeżenia i generator archiwum zabezpieczono przed nadpisaniem aktualnej wersji.

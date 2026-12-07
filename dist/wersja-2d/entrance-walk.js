@@ -1,4 +1,4 @@
-import { FRAME_COUNT, HOLD_RATIO, CROP_BOTTOM, frameAtProgress, advanceFrame } from './entrance-walk-motion.mjs?v=4';
+import { FRAME_COUNT, HOLD_RATIO, CROP_BOTTOM, frameAtProgress, advanceFrame } from './entrance-walk-motion.mjs?v=5';
 
 const intro = document.querySelector('.walk-intro');
 if (intro) initWalk();
@@ -15,7 +15,7 @@ function initWalk() {
   const heroActions = intro.querySelector('.walk-hero-actions');
   const header = document.querySelector('.header');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const base = 'assets/entrance-upstairs-v3/';
+  const base = 'assets/entrance-client-v4/';
   const portrait = innerWidth <= 760 && innerHeight > innerWidth;
   const profile = portrait ? 'mobile' : 'desktop';
   const limit = portrait ? 24 : 36;
