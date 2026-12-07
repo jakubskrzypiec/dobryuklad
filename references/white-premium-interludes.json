@@ -1,0 +1,60 @@
+{
+  "source": "Nowe obrazy koncepcyjne white premium, wygenerowane w image_gen (tryb wbudowany)",
+  "reference": "Oryginalne kadry domu klientki: zachowane charakterystyczne układy, okna, schody i grupy mebli. Drewno zastąpione jasnym kamieniem, mineralnymi wykończeniami i bielą.",
+  "processing": "WebP 90; pełne kadry bez dodatkowych filtrów",
+  "palette": {
+    "white": "#ffffff",
+    "ink": "#242421",
+    "stone": "#eeece6",
+    "muted": "#706f69",
+    "line": "#d9d7d0",
+    "paper": "#f7f6f3"
+  },
+  "images": [
+    {
+      "sourceName": "hall.png",
+      "reference": "01-hol.jpg",
+      "asset": "studio-white-hall-v1.webp",
+      "role": "Wspólne hero podstron",
+      "alt": "Biały hol z przeszklonymi drzwiami, delikatnymi łukami i jasną kamienną podłogą",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "projects.png",
+      "reference": "04-wejscie-do-salonu.jpg",
+      "asset": "studio-white-projects-v1.webp",
+      "role": "Przerywnik portfolio",
+      "alt": "Biały salon z marmurowym kominkiem, miękką sofą i kamiennymi schodami",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "lounge.png",
+      "reference": "05-salon.jpg",
+      "asset": "studio-white-lounge-v1.webp",
+      "role": "Przerywnik Dobre wnętrze",
+      "alt": "Jasny dwukondygnacyjny salon z białymi sofami, marmurem i wysokimi przeszkleniami",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "contact.png",
+      "reference": "02-schody.jpg",
+      "asset": "studio-white-contact-v1.webp",
+      "role": "Przerywniki kontaktowe",
+      "alt": "Rzeźbiarskie jasne schody ze szklaną balustradą i białymi fotelami",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "dining.png",
+      "reference": "03-jadalnia.jpg",
+      "asset": "studio-white-dining-v1.webp",
+      "role": "Przerywnik sklepu i procesu",
+      "alt": "Biała jadalnia z marmurowym stołem, miękkimi krzesłami i szklanymi żyrandolami",
+      "width": 1920,
+      "height": 819
+    }
+  ]
+}
