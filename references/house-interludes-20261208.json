@@ -1,0 +1,59 @@
+{
+  "source": "Nowe obrazy wygenerowane w image_gen (tryb wbudowany), inspirowane kadrem wnętrza klientki do spaceru 3D",
+  "reference": {
+    "sourceName": "1.jpg",
+    "driveFileId": "1hVXGXWMje0T647tjcPuLjH6Qf4kRAkZZ",
+    "role": "Inspiracja materiałowa, kolorystyczna i stylistyczna; nie kopia projektu"
+  },
+  "processing": "WebP 90; pełny kadr, bez dodatkowych filtrów i zmiany barw",
+  "palette": {
+    "white": "#ffffff",
+    "ink": "#211c18",
+    "walnut": "#493b30",
+    "taupe": "#a79582",
+    "linen": "#e5dbce",
+    "paper": "#f5f2ec"
+  },
+  "images": [
+    {
+      "sourceName": "hall.png",
+      "asset": "studio-house-hall.webp",
+      "role": "Wspólne hero wszystkich podstron",
+      "alt": "Hol z marmurową konsolą, ceramicznym wazonem i drzwiami z ciemnego drewna",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "projects.png",
+      "asset": "studio-house-projects.webp",
+      "role": "Przerywnik portfolio",
+      "alt": "Salon z jasną sofą, kamiennym kominkiem i zabudową z ciemnego drewna",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "lounge.png",
+      "asset": "studio-house-lounge.webp",
+      "role": "Przerywnik Dobre wnętrze",
+      "alt": "Kącik wypoczynkowy z fotelami bouclé, kamiennym stolikiem i widokiem na ogród",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "contact.png",
+      "asset": "studio-house-contact.webp",
+      "role": "Końcowe przerywniki kontaktowe",
+      "alt": "Jasny hol z drewnianą konsolą, łukowym przejściem i rzeźbiarskimi schodami",
+      "width": 1920,
+      "height": 819
+    },
+    {
+      "sourceName": "dining.png",
+      "asset": "studio-house-dining.webp",
+      "role": "Przerywnik procesu i materiałów dla architektów",
+      "alt": "Jadalnia z owalnym stołem, miękkimi krzesłami i ciemnym marmurem",
+      "width": 1920,
+      "height": 819
+    }
+  ]
+}
