@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {FRAME_COUNT,HOLD_RATIO,CROP_BOTTOM,frameAtProgress,advanceFrame} from '../dist/wersja-2d/entrance-walk-motion.mjs';
+import {FRAME_COUNT,HOLD_RATIO,CROP_BOTTOM,frameAtProgress,advanceFrame,MAX_SPEED,MAX_ACCELERATION} from '../dist/wersja-2d/entrance-walk-motion.mjs';
 assert.equal(FRAME_COUNT,721);
 assert.equal(frameAtProgress(-1),0);assert.equal(frameAtProgress(0),0);
 assert.equal(frameAtProgress(1-HOLD_RATIO),720);
@@ -15,7 +15,7 @@ for(let i=0;i<=1000;i++){const f=frameAtProgress(i/1000);assert.ok(f>=previous);
 const results=[];
 for(const fps of [30,60,120]){
  let f=0,velocity=0;
- for(let i=0;i<fps/2;i++){const next=advanceFrame(f,velocity,700,1/fps);assert.ok(next.position>=f&&next.position<=700);assert.ok(Math.abs(next.velocity)<=125);assert.ok(Math.abs(next.velocity-velocity)<=700/fps+.0001,'Bound acceleration at wheel events');f=next.position;velocity=next.velocity;}
+ for(let i=0;i<fps/2;i++){const next=advanceFrame(f,velocity,700,1/fps);assert.ok(next.position>=f&&next.position<=700);assert.ok(Math.abs(next.velocity)<=MAX_SPEED);assert.ok(Math.abs(next.velocity-velocity)<=MAX_ACCELERATION/fps+.0001,'Bound acceleration at wheel events');f=next.position;velocity=next.velocity;}
  results.push(f);
  for(let i=0;i<fps*4;i++){const next=advanceFrame(f,velocity,0,1/fps);assert.ok(next.position>=0&&next.position<=721);f=next.position;velocity=next.velocity;}
  assert.equal(f,0,'Reverse scroll settles exactly');
@@ -57,7 +57,7 @@ assert.ok(!staticHTML.includes('<video'),'Static 2D must remain free of video');
 const rootHTML=fs.readFileSync('dist/index.html','utf8');
 assert.ok(rootHTML.includes('<base href="./wersja-2d/">'),'Main URL loads the published 2D site assets');
 assert.ok(rootHTML.includes('<canvas class="walk-canvas"'),'Main URL serves the accepted WebP scroll animation');
-assert.ok(rootHTML.includes('entrance-walk.js?v=13'),'Main URL uses the same approved controller version');
+assert.ok(rootHTML.includes('entrance-walk.js?v=14'),'Main URL uses the same approved controller version');
 assert.ok(!rootHTML.includes('hero-scroll.js'),'Do not serve previous MP4 intro on main URL');
 assert.ok(rootHTML.includes('href="/dobryuklad/#main"'),'Skip navigation stays on main URL');
 assert.ok(rootHTML.includes('href="portfolio.html"'),'Keep the original navigation and portfolio links');
@@ -67,19 +67,15 @@ assert.ok(html.includes('walk-opening'));assert.ok(html.includes('Scroll down'))
 assert.ok(html.includes('walk-socials'));assert.ok(html.includes('walk-hero-actions'));
 assert.ok(html.includes('Pomiń spacer'));assert.ok(!html.includes('<video'));
 const walkJS=fs.readFileSync('dist/wersja-2d/entrance-walk.js','utf8');
-assert.ok(walkJS.includes('function nearestFrame('),'Use decoded-neighbour rendering instead of freezing on missing frames');
-assert.ok(walkJS.includes('Math.min(Math.abs(index - current), Math.abs(index - target))'),'Keep decoded frames near both playback and scroll target');
-assert.ok(walkJS.includes('current = next.position;'),'Playhead advances independently of image decoding');
-assert.ok(!walkJS.includes('else velocity = 0;'),'Do not stall scrolling on a missed exact frame');
+assert.ok(walkJS.includes('await preloadWalk('),'Download the full film before starting');
+assert.ok(walkJS.includes('stage.dataset.loadedPacks'),'Expose completed download state for browser QA');
+assert.ok(walkJS.includes('lockPage()') && walkJS.includes('unlockPage()'),'Block the page during loading');
+assert.ok(html.includes('role="progressbar"') && html.includes('walk-preloader'),'Accessible progress overlay');
+assert.ok(walkJS.includes('const next = advanceFrame(current, velocity, target, dt)'),'One continuous motion model');
+assert.ok(!walkJS.includes('const jumping') && !walkJS.includes('settleScroll'),'No cached-frame teleport or timed hard stop');
+assert.ok(!walkJS.includes('progress >= 1'),'No forced final-frame snap from wheel events');
 assert.equal((html.match(/id="hero-title"/g)||[]).length,1);
-assert.ok(html.includes('entrance-walk.js?v=13'));
-assert.ok(walkJS.includes('function settleScroll()'), 'Camera must stop at the final scroll position');
-assert.ok(walkJS.includes('duration: 200'), 'Ease out across 200ms instead of abruptly stopping');
-assert.ok(walkJS.includes('const tangent = Math.sign(delta)'), 'Preserve incoming camera velocity');
-assert.ok(walkJS.includes('settle = null; // A new scroll gesture'), 'New scrolling cancels idle braking');
-assert.ok(!walkJS.includes('current = target;\n    velocity = 0;\n    previous = 0;'), 'No sudden snap when scrolling stops');
-assert.ok(walkJS.includes('scrollIdleTimer = setTimeout(settleScroll, 85)'), 'Settle promptly without changing in-motion easing');
-assert.ok(walkJS.includes('clearTimeout(scrollIdleTimer); scrollIdleTimer = 0;'), 'Prevent stale idle timers on reload');
+assert.ok(html.includes('entrance-walk.js?v=14'));
 for(const name of ['opening-crop.webp','hero-final-crop.webp']){
  const image=fs.readFileSync(`dist/wersja-2d/assets/entrance-client-v4/${name}`);
  assert.deepEqual(dimensions(image,0),[1920,1080-CROP_BOTTOM],'Posters match the crop used by the canvas');

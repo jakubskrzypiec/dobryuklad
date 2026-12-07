@@ -1,4 +1,6 @@
-import { FRAME_COUNT, HOLD_RATIO, CROP_BOTTOM, frameAtProgress, advanceFrame } from './entrance-walk-motion.mjs?v=5';
+import { FRAME_COUNT, HOLD_RATIO, CROP_BOTTOM, frameAtProgress, advanceFrame } from './entrance-walk-motion.mjs?v=6';
+
+import { preloadWalk } from './entrance-walk-loader.mjs?v=1';
 
 const intro = document.querySelector('.walk-intro');
 if (intro) initWalk();
@@ -18,14 +20,50 @@ function initWalk() {
   const base = 'assets/entrance-client-v4/';
   const portrait = innerWidth <= 760 && innerHeight > innerWidth;
   const profile = portrait ? 'mobile' : 'desktop';
-  const limit = portrait ? 24 : 36;
-  const frames = new Map(), decoding = new Set(), packs = new Map(), pendingPacks = new Map(), failedPacks = new Map(), controllers = new Set();
+  const limit = portrait ? 36 : 52;
+  const frames = new Map(), decoding = new Set(), packs = new Map(), controllers = new Set();
   let manifest, generation = 0, prepared = false, disabled = false, active = true;
-  let current = 0, velocity = 0, target = 0, drawn = -1, previous = 0, raf = 0, retryTimer = 0, scrollIdleTimer = 0;
-  let settle = null;
+  let current = 0, velocity = 0, target = 0, drawn = -1, previous = 0, raf = 0, retryTimer = 0;
   let width = 1, height = 1, start = 0, range = 1, phase = '';
   let firstFrameFailure = false;
   const failures = new Map();
+  const loader = document.querySelector('.walk-preloader');
+  const progressBar = loader.querySelector('[role="progressbar"]');
+  const progressLabel = loader.querySelector('.walk-load-percent');
+  const loadMessage = loader.querySelector('.walk-load-message');
+  const loadRetry = loader.querySelector('.walk-load-retry');
+  const loadStatic = loader.querySelector('.walk-load-static');
+  let locked = false, previousFocus, savedScroll = 0;
+  const inertStates = new Map();
+  function lockPage() {
+    if (!locked) {
+      previousFocus = document.activeElement; savedScroll = scrollY;
+      for (const element of document.body.children) {
+        if (element === loader || element.tagName === 'SCRIPT') continue;
+        inertStates.set(element, element.inert); element.inert = true;
+      }
+    }
+    locked = true; loader.hidden = false;
+    document.documentElement.classList.add('walk-lock');
+    document.body.classList.add('walk-preparing');
+    loader.focus({preventScroll: true});
+  }
+  function unlockPage() {
+    locked = false; loader.hidden = true;
+    document.documentElement.classList.remove('walk-lock');
+    document.body.classList.remove('walk-preparing');
+    for (const [element, inert] of inertStates) element.inert = inert;
+    inertStates.clear();
+    previousFocus?.focus?.({preventScroll: true});
+  }
+  const blockGesture = event => { if (locked) event.preventDefault(); };
+  addEventListener('wheel', blockGesture, {passive: false});
+  addEventListener('touchmove', blockGesture, {passive: false});
+  addEventListener('keydown', event => {
+    if (locked && ['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) event.preventDefault();
+  });
+  loadRetry.addEventListener('click', () => prepare());
+  loadStatic.addEventListener('click', () => staticHero());
 
   function setPhase(next) {
     if (phase === next) return;
@@ -33,7 +71,7 @@ function initWalk() {
     const isHero = next === 'hero' || next === 'static';
     intro.classList.toggle('is-at-hero', isHero);
     document.body.classList.toggle('walk-hero', isHero);
-    hero.inert = !isHero; heroActions.inert = !isHero; header.inert = false;
+    hero.inert = !isHero; heroActions.inert = !isHero; header.inert = locked;
     opening.inert = next !== 'opening' && next !== 'loading';
     stage.dataset.phase = next;
   }
@@ -69,9 +107,12 @@ function initWalk() {
     while (frames.size > limit) {
       let farthest = -1, distance = -1;
       for (const index of frames.keys()) {
-        if (index === drawn || index === 0 || index === FRAME_COUNT - 1) continue;
-        // Preserve both ends of the journey while scrubbing a long distance.
-        const d = Math.min(Math.abs(index - current), Math.abs(index - target));
+        if (index === drawn || index === 0 || index === FRAME_COUNT - 1 || index === Math.round(target)) continue;
+        // Evict old frames behind the camera first. Distance alone was throwing
+        // away freshly decoded look-ahead frames, causing continuous re-decoding.
+        const direction = Math.abs(velocity) > 1 ? Math.sign(velocity) : target < current ? -1 : 1;
+        const relative = (index - current) * direction;
+        const d = relative < -(portrait ? 6 : 10) ? 10000 - relative : Math.abs(relative);
         if (d > distance) { farthest = index; distance = d; }
       }
       if (farthest < 0) break;
@@ -123,81 +164,23 @@ function initWalk() {
     }
   }
 
-  // Fetch only the footage needed for the current scroll position. The old
-  // implementation fetched every pack (~80 MB desktop) before allowing scroll.
-  async function loadPack(packIndex, session = generation) {
-    if (!manifest || packIndex < 0 || packIndex >= manifest.packs.length ||
-        packs.has(packIndex) || pendingPacks.has(packIndex) ||
-        pendingPacks.size >= 3 || (failedPacks.get(packIndex) || 0) > performance.now()) return;
-    const controller = new AbortController();
-    controllers.add(controller);
-    const deadline = setTimeout(() => controller.abort(), 30000);
-    const task = (async () => {
-      try {
-        const pack = manifest.packs[packIndex];
-        const bytes = await (await request(`${base}${profile}/${pack.file}`, controller.signal)).arrayBuffer();
-        if (session !== generation || disabled) return;
-        if (bytes.byteLength !== pack.offsets[pack.offsets.length - 1]) throw new Error('Incomplete frame pack');
-        packs.set(packIndex, bytes);
-        failedPacks.delete(packIndex);
-      } catch (_) {
-        if (session === generation && !disabled) {
-          failedPacks.set(packIndex, performance.now() + 5000);
-          setTimeout(() => { if (session === generation && active) { fillWindow(); schedule(); } }, 5100);
-        }
-      } finally {
-        clearTimeout(deadline);
-        controllers.delete(controller);
-        pendingPacks.delete(packIndex);
-        if (session === generation && prepared && active) { fillWindow(); schedule(); }
-      }
-    })();
-    pendingPacks.set(packIndex, task);
-    return task;
-  }
-
   function fillWindow() {
     if (!prepared || disabled || !active || document.hidden) return;
     const centre = Math.round(current), seek = Math.round(target);
-    const direction = target < current ? -1 : 1;
-    const centrePack = Math.floor(centre / manifest.packSize);
-    const targetPack = Math.floor(seek / manifest.packSize);
-    // Load the two required regions first; speculative downloads must not block them.
-    if (!packs.has(centrePack)) loadPack(centrePack);
-    if (targetPack !== centrePack && !packs.has(targetPack)) loadPack(targetPack);
-
+    const direction = Math.abs(velocity) > 1 ? Math.sign(velocity) : target < current ? -1 : 1;
     const needed = [centre, seek];
-    for (let offset = 1; offset <= 20; offset++) {
+    for (let offset = 1; offset <= (portrait ? 24 : 36); offset++) {
       needed.push(centre + offset * direction);
-      if (offset <= 7) needed.push(centre - offset * direction);
-      if (offset <= 7) needed.push(seek + offset * direction, seek - offset * direction);
+      if (offset <= (portrait ? 6 : 10)) needed.push(centre - offset * direction);
     }
     for (const index of new Set(needed.filter(i => i >= 0 && i < FRAME_COUNT))) {
-      if (decoding.size >= (portrait ? 2 : 3)) break;
+      if (decoding.size >= (portrait ? 3 : 4)) break;
       if (frames.has(index) || decoding.has(index) ||
           (failures.get(index) || 0) > performance.now()) continue;
       const packIndex = Math.floor(index / manifest.packSize);
-      if (!packs.has(packIndex)) {
-        if (pendingPacks.size < 2) loadPack(packIndex);
-        continue;
-      }
-      decode(index);
+      if (packs.has(packIndex)) decode(index);
     }
-    // One pack ahead gives the browser time to fetch before the camera arrives.
-    if (pendingPacks.size < 2) {
-      const ahead = Math.floor((centre + direction * 48) / manifest.packSize);
-      if (ahead >= 0 && ahead < manifest.packs.length && !packs.has(ahead)) loadPack(ahead);
-    }
-  }
 
-  function nearestFrame(index, radius = 5) {
-    if (frames.has(index)) return index;
-    let closest = -1, distance = radius + 1;
-    for (const frame of frames.keys()) {
-      const diff = Math.abs(index - frame);
-      if (diff < distance) { distance = diff; closest = frame; }
-    }
-    return closest;
   }
 
   function tick(now) {
@@ -205,81 +188,36 @@ function initWalk() {
     if (disabled || !prepared || !active || document.hidden) return;
     const dt = previous ? (now - previous) / 1000 : 1 / 60;
     previous = now;
-    const seek = Math.round(target);
-    const jumping = Math.abs(target - current) > 55 && frames.has(seek);
-    let next;
-    if (settle) {
-      // Cubic Hermite ease: keep the current frame and travelling speed
-      // continuous, then gradually bring the camera to a complete stop.
-      const u = Math.min(1, (now - settle.start) / settle.duration);
-      const u2 = u * u, u3 = u2 * u;
-      const delta = settle.to - settle.from;
-      const tangent = Math.sign(delta) * Math.min(
-        Math.abs(settle.velocity) * settle.duration / 1000,
-        Math.abs(delta) * 2
-      );
-      const position = (2 * u3 - 3 * u2 + 1) * settle.from
-        + (u3 - 2 * u2 + u) * tangent
-        + (-2 * u3 + 3 * u2) * settle.to;
-      next = { position, velocity: u < 1 ? (position - current) / Math.max(dt, 1 / 120) : 0 };
-      if (u >= 1) settle = null;
-    } else {
-      next = jumping ? { position: target, velocity: 0 } : advanceFrame(current, velocity, target, dt);
+    const next = advanceFrame(current, velocity, target, dt);
+    const index = Math.round(next.position);
+    // Never teleport to a cached faraway frame. Hold until the next image is ready.
+    if (frames.has(index)) {
+      current = next.position;
+      if (index !== drawn) draw(index);
+    } else if (!decoding.has(index) && !(failures.get(index) > performance.now())) {
+      decode(index);
     }
-    // Advance the playhead even if the exact frame is still decoding.
-    current = next.position;
     velocity = next.velocity;
-    const index = nearestFrame(Math.round(current), 6);
-    if (index >= 0 && index !== drawn) draw(index);
     fillWindow();
-    const atEnd = target === FRAME_COUNT - 1 && (drawn === FRAME_COUNT - 1 || scrollY >= start + range - 1);
+    const atEnd = target === FRAME_COUNT - 1 && drawn === FRAME_COUNT - 1;
     setPhase(atEnd ? 'hero' : Math.max(drawn, target) <= 6 ? 'opening' : 'travel');
     if (Math.abs(current - target) > .015) schedule();
-    else previous = 0;
+    else { previous = 0; velocity = 0; }
   }
 
   function schedule() {
     if (!raf && prepared && !disabled && active && !document.hidden) raf = requestAnimationFrame(tick);
   }
 
-  // Smoothly brake after a scroll gesture; never jump to the final frame.
-  function settleScroll() {
-    clearTimeout(scrollIdleTimer); scrollIdleTimer = 0;
-    if (!prepared || disabled || !active || document.hidden) return;
-    if (Math.abs(target - current) > .015) {
-      settle = {
-        start: performance.now(),
-        duration: 200,
-        from: current,
-        to: target,
-        velocity
-      };
-    }
-    fillWindow();
-    schedule();
-  }
-
   function onScroll() {
+    if (locked) return;
     const progress = Math.max(0, Math.min(1, (scrollY - start) / range));
     target = frameAtProgress(progress);
     const rect = intro.getBoundingClientRect();
     active = rect.bottom > 0 && rect.top < innerHeight;
     document.body.classList.toggle('walk-active', active && !disabled);
     document.body.style.setProperty('--walk-header-y', `${Math.min(0, range - (scrollY - start))}px`);
-    if (prepared && progress >= 1) {
-      target = FRAME_COUNT - 1;
-      if (frames.has(target)) {
-        current = target; velocity = 0; draw(target);
-      } else {
-        poster.src = `${base}hero-final-crop.webp`;
-        stage.classList.remove('has-frame');
-      }
-      setPhase('hero');
-    }
     if (active) {
-      settle = null; // A new scroll gesture resumes the original motion model.
-      clearTimeout(scrollIdleTimer);
-      scrollIdleTimer = setTimeout(settleScroll, 85);
       fillWindow();
       schedule();
     }
@@ -287,13 +225,14 @@ function initWalk() {
 
   function cleanup() {
     generation++; controllers.forEach(c => c.abort()); controllers.clear();
-    cancelAnimationFrame(raf); raf = 0; clearTimeout(retryTimer); clearTimeout(scrollIdleTimer); scrollIdleTimer = 0;
-    frames.forEach(bitmap => bitmap.close?.()); frames.clear(); decoding.clear(); packs.clear(); pendingPacks.clear(); failedPacks.clear(); failures.clear();
-    drawn = -1; prepared = false; previous = 0; velocity = 0; settle = null;
+    cancelAnimationFrame(raf); raf = 0; clearTimeout(retryTimer);
+    frames.forEach(bitmap => bitmap.close?.()); frames.clear(); decoding.clear(); packs.clear(); failures.clear();
+    drawn = -1; prepared = false; previous = 0; velocity = 0;
   }
 
   function staticHero() {
     disabled = true; cleanup();
+    unlockPage();
     document.body.classList.remove('walk-cinematic', 'walk-preparing', 'walk-active');
     intro.classList.add('walk-static'); intro.classList.remove('walk-loading');
     poster.src = `${base}hero-final-crop.webp`; stage.classList.remove('has-frame');
@@ -311,28 +250,66 @@ function initWalk() {
     const session = generation;
     intro.classList.add('walk-static', 'walk-loading');
     document.body.classList.add('walk-cinematic', 'walk-preparing');
+    lockPage();
+    loadRetry.hidden = loadStatic.hidden = true;
+    progressBar.setAttribute('aria-valuenow', '0');
+    progressBar.style.setProperty('--load-progress', '0%');
+    progressLabel.textContent = '0%';
+    loadMessage.textContent = 'Ładujemy cały spacer. Za chwilę wejdziesz do wnętrza.';
     poster.src = `${base}opening-crop.webp`; stage.classList.remove('has-frame');
     startButton.disabled = true; startLabel.textContent = 'Loading 0%'; setPhase('loading');
     const controller = new AbortController(); controllers.add(controller);
-    const deadline = setTimeout(() => controller.abort(), 60000);
+    const deadline = setTimeout(() => controller.abort(), 300000);
     try {
       manifest = await (await request(`${base}${profile}/index.json`, controller.signal)).json();
       if (manifest.frameCount !== FRAME_COUNT) throw new Error('Unexpected frame count');
       stage.dataset.source = `${manifest.width}x${manifest.height}`;
       measure();
-      // Start after the first 48-frame pack; the other packs stream when required.
-      startLabel.textContent = 'Ładowanie spaceru…';
-      await loadPack(0, session);
+      let displayedProgress = 0;
+      const loaded = await preloadWalk(manifest, `${base}${profile}/`, controller.signal, (bytes, total) => {
+        if (session !== generation) return;
+        displayedProgress = Math.max(displayedProgress, Math.min(95, Math.floor(bytes / total * 95)));
+        progressBar.setAttribute('aria-valuenow', String(displayedProgress));
+        progressBar.style.setProperty('--load-progress', `${displayedProgress}%`);
+        progressLabel.textContent = `${displayedProgress}%`;
+      });
       if (session !== generation) return;
-      if (!packs.has(0)) throw new Error('Opening frames unavailable');
-      await Promise.all(Array.from({ length: 10 }, (_, i) => i).filter(i => !frames.has(i)).map(i => decode(i, session)));
-      if (firstFrameFailure || !frames.has(0)) throw new Error('Image decoder unavailable');
+      for (const [index, bytes] of loaded) packs.set(index, bytes);
+      stage.dataset.loadedPacks = String(packs.size);
+      loadMessage.textContent = 'Film pobrany. Przygotowujemy płynne przewijanie…';
+      // Warm a complete opening window and the final hero; keep bitmap RAM bounded.
+      const warmCount = portrait ? 26 : 40;
+      for (let first = 0; first < warmCount; first += 4) {
+        await Promise.all(Array.from({length: Math.min(4, warmCount - first)}, (_, n) => decode(first + n, session)));
+        if (session !== generation) return;
+        const percent = 95 + Math.floor(Math.min(1, (first + 4) / warmCount) * 4);
+        progressLabel.textContent = `${percent}%`;
+        progressBar.setAttribute('aria-valuenow', String(percent));
+        progressBar.style.setProperty('--load-progress', `${percent}%`);
+      }
+      await decode(FRAME_COUNT - 1, session);
+      if (session !== generation) return;
+      if (firstFrameFailure || frames.size < warmCount || !frames.has(FRAME_COUNT - 1)) throw new Error('Image decoder unavailable');
+      progressBar.setAttribute('aria-valuenow', '100');
+      progressBar.style.setProperty('--load-progress', '100%');
+      progressLabel.textContent = '100%';
       prepared = true;
       intro.classList.remove('walk-static', 'walk-loading');
-      document.body.classList.remove('walk-preparing');
       startButton.disabled = false; startLabel.textContent = 'Scroll down';
-      current = 0; setPhase('opening'); measure(); fillWindow(); schedule();
-    } catch (_) { if (session === generation) staticHero(); }
+      current = 0; velocity = 0; draw(0); setPhase('opening');
+      scrollTo({top: savedScroll, behavior: 'instant'});
+      measure();
+      // Paint the completed bar before removing the blocking screen.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (session !== generation) return;
+      unlockPage(); onScroll(); fillWindow(); schedule();
+    } catch (_) {
+      if (session === generation) {
+        controller.abort();
+        loadMessage.textContent = 'Nie udało się pobrać całego spaceru. Spróbuj ponownie lub otwórz stronę bez animacji.';
+        loadRetry.hidden = loadStatic.hidden = false;
+      }
+    }
     finally { clearTimeout(deadline); controllers.delete(controller); }
   }
 

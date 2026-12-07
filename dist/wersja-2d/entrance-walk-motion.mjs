@@ -1,6 +1,8 @@
 export const FRAME_COUNT = 721;
 export const HOLD_RATIO = 2 / 9;
 export const CROP_BOTTOM = 140;
+export const MAX_SPEED = 96;
+export const MAX_ACCELERATION = 360;
 export function frameAtProgress(progress, count = FRAME_COUNT) {
   return Math.max(0, Math.min(count - 1, progress / (1 - HOLD_RATIO) * (count - 1)));
 }
@@ -11,8 +13,8 @@ export function advanceFrame(position, velocity, target, seconds) {
   while (remaining > 1e-8) {
     const dt = Math.min(remaining, 1 / 120);
     const difference = target - position;
-    const acceleration = Math.max(-700, Math.min(700, 256 * difference - 32 * velocity));
-    const nextVelocity = Math.max(-125, Math.min(125, velocity + acceleration * dt));
+    const acceleration = Math.max(-MAX_ACCELERATION, Math.min(MAX_ACCELERATION, 49 * difference - 14 * velocity));
+    const nextVelocity = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, velocity + acceleration * dt));
     const next = position + (velocity + nextVelocity) * .5 * dt;
     if ((target - position) * (target - next) <= 0 || (Math.abs(target - next) < .015 && Math.abs(nextVelocity) < .2)) {
       position = target; velocity = 0;

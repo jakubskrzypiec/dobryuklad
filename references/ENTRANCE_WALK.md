@@ -4,7 +4,13 @@ Aktualny spacer korzysta z zaakceptowanego filmu Kling `kling_20261208_VIDEO_Ima
 
 Przygotowanie: `node scripts/prepare-client-walk.cjs <lokalny-plik.mp4>`. Aktywne pliki: `dist/wersja-2d/assets/entrance-client-v4/`. Oba profile zachowują 721 oryginalnych klatek, WebP 86, paczki po 48 obrazów. Nie stosujemy interpolacji ani zmiany kolorów. Obszar źródła 1920 × 940 zaczyna się 64 piksele od góry, dzięki czemu narożne oznaczenia pozostają poza kadrem. Paczki mają techniczne dopełnienie do 1080 pikseli; odtwarzacz pomija dolne 140 pikseli. Plakaty mają 1920 × 940, identyczny kadr jak canvas. Profil mobilny korzysta ze stałego środkowego kadru szerokości 608 pikseli.
 
-Pozostają sterowanie scrollem w obie strony, buforowanie na żądanie, ograniczona pamięć bitmap, statyczny fallback i dwie wysokości ekranu zatrzymania na końcowym hero. Nawigacja jest dostępna od początku. Zmiana obejmuje główny adres i `/wersja-2d/`; wersje archiwalne zachowują poprzednie obrazy.
+Sterowanie scrollem działa w obie strony, z ograniczoną pamięcią bitmap, statycznym fallbackiem i dwiema wysokościami ekranu zatrzymania na końcowym hero. Zmiana obejmuje główny adres i `/wersja-2d/`; wersje archiwalne zachowują poprzednie obrazy.
+
+### Pełne ładowanie i ruch v5 — 8 grudnia 2026
+
+Przed wejściem cała strona jest zasłonięta ekranem z logo i rzeczywistym paskiem postępu. Scroll, gesty dotykowe, klawisze przewijania oraz elementy strony są zablokowane. Pobierane są wszystkie 16 paczek wybranego profilu (około 88 MB komputer / 35 MB telefon), maksymalnie trzema równoległymi żądaniami. Każda paczka jest sprawdzana pod kątem długości i kompletności obrazów. Pierwsze 95% oznacza postęp pobierania bajtów, ostatnie 5% przygotowanie początkowych bitmap oraz końcowego hero. Dopiero wtedy strona jest odblokowana. Nieudane pobranie jest ponawiane; po błędzie ekran umożliwia ponowienie albo świadome wejście bez animacji.
+
+W trakcie spaceru nie ma żądań sieciowych po klatki. Bitmapy pozostają w ograniczonym buforze (52 komputer / 36 telefon), z wyprzedzającym dekodowaniem i usuwaniem przede wszystkim klatek za kamerą. Całych 721 rozpakowanych bitmap nie przechowujemy w RAM, ponieważ wymagałoby to wielu GB. Usunięto przeskok do dalekiej klatki po dużym scrollu i wymuszony 200-milisekundowy dojazd po 85 ms bezczynności. Jeden ciągły tłumiony model steruje rozpędzaniem, hamowaniem i zmianą kierunku, maksymalnie 96 klatek/s oraz 360 klatek/s²; nie ma wymuszonej podmiany na ostatnią klatkę w obsłudze scrolla. Źródło pozostaje 24 fps. Sprawdzenie pobierania, błędów i ruchu: `node scripts/check-walk-preload.mjs`.
 
 ## Archiwum: spacer na piętro v3
 
