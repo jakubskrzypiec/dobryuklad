@@ -1,4 +1,4 @@
-import { FRAME_COUNT, HOLD_RATIO, CROP_BOTTOM, frameAtProgress, advanceFrame } from './entrance-walk-motion.mjs?v=6';
+import { FRAME_COUNT, HOLD_RATIO, CROP_BOTTOM, frameAtProgress, advanceFrame, heroAtFrame } from './entrance-walk-motion.mjs?v=7';
 
 import { preloadWalk } from './entrance-walk-loader.mjs?v=1';
 
@@ -74,6 +74,13 @@ function initWalk() {
     hero.inert = !isHero; heroActions.inert = !isHero; header.inert = locked;
     opening.inert = next !== 'opening' && next !== 'loading';
     stage.dataset.phase = next;
+  }
+
+  function syncPhase() {
+    if (!prepared || disabled) return;
+    // Reveal during the final approach, using scroll intent rather than waiting
+    // for the last decoded frame. This also runs when the pinned stage exits.
+    setPhase(heroAtFrame(target) ? 'hero' : Math.max(drawn, target) <= 6 ? 'opening' : 'travel');
   }
 
   function measure() {
@@ -199,8 +206,7 @@ function initWalk() {
     }
     velocity = next.velocity;
     fillWindow();
-    const atEnd = target === FRAME_COUNT - 1 && drawn === FRAME_COUNT - 1;
-    setPhase(atEnd ? 'hero' : Math.max(drawn, target) <= 6 ? 'opening' : 'travel');
+    syncPhase();
     if (Math.abs(current - target) > .015) schedule();
     else { previous = 0; velocity = 0; }
   }
@@ -213,6 +219,7 @@ function initWalk() {
     if (locked) return;
     const progress = Math.max(0, Math.min(1, (scrollY - start) / range));
     target = frameAtProgress(progress);
+    syncPhase();
     const rect = intro.getBoundingClientRect();
     active = rect.bottom > 0 && rect.top < innerHeight;
     document.body.classList.toggle('walk-active', active && !disabled);

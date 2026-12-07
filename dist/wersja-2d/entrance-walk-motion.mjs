@@ -3,6 +3,10 @@ export const HOLD_RATIO = 2 / 9;
 export const CROP_BOTTOM = 140;
 export const MAX_SPEED = 96;
 export const MAX_ACCELERATION = 360;
+export const HERO_REVEAL_RATIO = .88;
+export function heroAtFrame(frame, count = FRAME_COUNT) {
+  return frame >= (count - 1) * HERO_REVEAL_RATIO;
+}
 export function frameAtProgress(progress, count = FRAME_COUNT) {
   return Math.max(0, Math.min(count - 1, progress / (1 - HOLD_RATIO) * (count - 1)));
 }
