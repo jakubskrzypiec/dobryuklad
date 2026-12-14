@@ -23,10 +23,10 @@ for(const f of [...team,...projects.flatMap(p=>p.images),...realizations.flatMap
 assert.ok(realizations.some(p=>p.id==='dom-ustka'));assert.ok(realizations.some(p=>p.id==='mieszkanie-ustka'));
 const about=fs.readFileSync(path.join(root,'o-nas.html'),'utf8');assert.equal((about.match(/class="team-member"/g)||[]).length,8);
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.equal((home.match(/class="project-slide client-project-slide"/g)||[]).length,6);
+assert.equal((home.match(/class="project-slide client-project-slide"/g)||[]).length,12);
 assert.ok(home.includes('WYBRANE PROJEKTY'));assert.ok(!home.includes('WYBRANE REALIZACJE'));
 const slides=[...home.matchAll(/class="project-slide client-project-slide" href="([^"]+)"/g)].map(m=>m[1]);
-assert.deepEqual(slides.slice(0,3),source.selectedProjectIds.map(id=>'projekt.html?id='+id));assert.deepEqual(slides.slice(0,3),slides.slice(3));
+assert.deepEqual(slides.slice(0,3),source.selectedProjectIds.map(id=>'projekt.html?id='+id));for(let i=3;i<slides.length;i+=3)assert.deepEqual(slides.slice(0,3),slides.slice(i,i+3));
 assert.equal((home.match(/<blockquote>/g)||[]).length,4);assert.equal((home.match(/id="reviews-title"/g)||[]).length,1);assert.ok(!home.includes('Tu pojawi się')); assert.ok(home.indexOf('reviews-title')>home.indexOf('brief-compare-note'));
 for(const kind of ['realization','visualization']){const p='assets/client/compare-'+kind+'-20261214.webp';assert.ok(home.includes(p));assert.ok(fs.existsSync(path.join(root,p)));}
 assert.ok(!home.includes('Zdjęcie studia do uzupełnienia'));assert.ok(!home.includes('Wizualizacja studia do uzupełnienia'));
