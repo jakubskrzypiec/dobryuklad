@@ -7374,6 +7374,53 @@
     "Original source frames and colour retained; byte-identical copies shown once per investment.",
     "Order follows numerical source filenames. GŁÓWNE selects the cover without changing gallery order.",
     "Previously published realization without a current source folder retained until studio confirmation.",
-    "New art shop destination and new paid walkthrough generation await user clarification."
+    "Shop renamed to Sklep Dobra Sztuka on user instruction; product catalogue retained. New paid walkthrough generation awaits user decision."
+  ],
+  "homepageFrames": [
+    {
+      "id": "dom-warszawa-1",
+      "imageIndex": 0,
+      "src": "assets/client/project-11/000.webp"
+    },
+    {
+      "id": "mieszkanie-koszalin",
+      "imageIndex": 0,
+      "src": "assets/client/updates-20261214/1DZBapztzaeWtAfPYFL3RBsiGK2rwcoiL.webp"
+    },
+    {
+      "id": "dom-koszalin-3",
+      "imageIndex": 0,
+      "src": "assets/client/project-10/000.webp"
+    },
+    {
+      "id": "dom-warszawa-1",
+      "imageIndex": 21,
+      "src": "assets/client/project-11/021.webp"
+    },
+    {
+      "id": "mieszkanie-koszalin",
+      "imageIndex": 16,
+      "src": "assets/client/updates-20261214/1FSVPqfYOJOBwDzgor0cLgWdgUkR6yace.webp"
+    },
+    {
+      "id": "dom-koszalin-3",
+      "imageIndex": 5,
+      "src": "assets/client/project-10/005.webp"
+    },
+    {
+      "id": "dom-warszawa-1",
+      "imageIndex": 26,
+      "src": "assets/client/project-11/026.webp"
+    },
+    {
+      "id": "mieszkanie-koszalin",
+      "imageIndex": 42,
+      "src": "assets/client/updates-20261214/1Saoah3E_li99fDXJMHYIh29Cqfcw2G5V.webp"
+    },
+    {
+      "id": "dom-koszalin-3",
+      "imageIndex": 12,
+      "src": "assets/client/project-10/012.webp"
+    }
   ]
 }
