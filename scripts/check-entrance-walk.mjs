@@ -63,13 +63,13 @@ assert.ok(!staticHTML.includes('<video'),'Static 2D must remain free of video');
 const rootHTML=fs.readFileSync('dist/index.html','utf8');
 assert.ok(rootHTML.includes('<base href="./wersja-2d/">'),'Main URL loads the published 2D site assets');
 assert.ok(rootHTML.includes('<canvas class="walk-canvas"'),'Main URL serves the accepted WebP scroll animation');
-assert.ok(rootHTML.includes('entrance-walk.js?v=15'),'Main URL uses the same approved controller version');
+assert.ok(rootHTML.includes('entrance-walk.js?v=17'),'Main URL uses the same approved controller version');
 assert.ok(!rootHTML.includes('hero-scroll.js'),'Do not serve previous MP4 intro on main URL');
 assert.ok(rootHTML.includes('href="/dobryuklad/#main"'),'Skip navigation stays on main URL');
 assert.ok(rootHTML.includes('href="portfolio.html"'),'Keep the original navigation and portfolio links');
 
 assert.ok(html.includes('walk-intro walk-static'),'Static fallback without JavaScript');
-assert.ok(html.includes('walk-opening'));assert.ok(html.includes('Scroll down'));
+assert.ok(html.includes('walk-opening'));assert.ok(html.includes('Wejdź do wnętrza'));
 assert.ok(html.includes('walk-socials'));assert.ok(html.includes('walk-hero-actions'));
 assert.ok(html.includes('Pomiń spacer'));assert.ok(!html.includes('<video'));
 const walkJS=fs.readFileSync('dist/wersja-2d/entrance-walk.js','utf8');
@@ -81,7 +81,7 @@ assert.ok(walkJS.includes('const next = advanceFrame(current, velocity, target, 
 assert.ok(!walkJS.includes('const jumping') && !walkJS.includes('settleScroll'),'No cached-frame teleport or timed hard stop');
 assert.ok(!walkJS.includes('progress >= 1'),'No forced final-frame snap from wheel events');
 assert.equal((html.match(/id="hero-title"/g)||[]).length,1);
-assert.ok(html.includes('entrance-walk.js?v=15'));
+assert.ok(html.includes('entrance-walk.js?v=17'));
 for(const name of ['opening-crop.webp','hero-final-crop.webp']){
  const image=fs.readFileSync(`dist/wersja-2d/assets/entrance-client-v4/${name}`);
  assert.deepEqual(dimensions(image,0),[1920,1080-CROP_BOTTOM],'Posters match the crop used by the canvas');

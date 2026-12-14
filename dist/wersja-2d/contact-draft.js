@@ -1,6 +1,6 @@
 /* Pure MIME helpers shared by the contact form and its validation checks. */
 (function(root){
-  const recipient='dobryuklad.koszalin@gmail.com';
+  const recipient='biuro.dobryuklad@gmail.com';
   function base64(bytes){let binary='';for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary);}
   const encode=text=>base64(new TextEncoder().encode(text));
   const wrap=value=>(value.match(/.{1,76}/g)||[]).join('\r\n');

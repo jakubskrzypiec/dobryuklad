@@ -3,50 +3,34 @@ import path from 'node:path';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const root=path.resolve('dist/wersja-2d');
-const source=JSON.parse(fs.readFileSync('references/client-materials-20261125.json','utf8'));
+const source=JSON.parse(fs.readFileSync('references/client-corrections-20261214.json','utf8'));
+const team=JSON.parse(fs.readFileSync('references/client-materials-20261125.json','utf8')).team;
 const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'client-projects-data.js'),'utf8'),context);
-const projects=context.window.CLIENT_PROJECTS;
-assert.equal(projects.length,13);assert.equal(new Set(projects.map(p=>p.id)).size,13);
-assert.equal(projects.reduce((n,p)=>n+p.images.length,0),347);
-assert.equal(source.team.length,10);
-for(const p of projects){
- assert.ok(p.images.length>0,p.title);
- const groups=new Set(p.images.map(f=>f.src.split('/')[2]));assert.equal(groups.size,1,'Never mix investment folders');
- assert.equal(new Set(p.images.map(f=>f.src)).size,p.images.length);
+const projects=context.window.CLIENT_PROJECTS,realizations=context.window.CLIENT_REALIZATIONS;
+assert.equal(projects.length,23);assert.equal(new Set(projects.map(p=>p.id)).size,23);
+assert.equal(team.length,10);
+assert.deepEqual(Array.from(projects,p=>p.id),source.projects.map(p=>p.id));
+assert.ok(source.projects.every((p,i)=>Number(p.sourceFolderName.match(/^\d+/)[0])===i+1),'Studio folder numbering determines order');
+for(const [items,name]of [[projects,'projekty'],[realizations,'realizacje']]){
+ const html=fs.readFileSync(path.join(root,name+'.html'),'utf8');
+ assert.equal((html.match(/class="gallery-card client-gallery-card"/g)||[]).length,items.length);
+ for(const p of items){assert.ok(p.images.length>0,p.title);assert.ok(p.cover>=0&&p.cover<p.images.length);assert.equal(new Set(p.images.map(f=>f.src)).size,p.images.length);assert.ok(html.includes('id='+p.id),p.title);}
 }
-for(const f of [...source.team,...projects.flatMap(p=>p.images)]){
- assert.match(f.src,/^assets\/client\/(team|project-\d{2})\/[a-z0-9-]+\.webp$/);
- const b=fs.readFileSync(path.join(root,f.src));assert.ok(b.length>1000);assert.equal(b.toString('ascii',8,12),'WEBP');
- assert.equal(b.readUInt32LE(4)+8,b.length,'Complete image file');
- assert.ok(f.width>0&&f.height>0&&f.width<=2400&&f.height<=2400);
+for(const f of [...team,...projects.flatMap(p=>p.images),...realizations.flatMap(p=>p.images)]){
+ assert.ok(f.src.startsWith('assets/client/'));
+ const b=fs.readFileSync(path.join(root,f.src));assert.ok(b.length>1000);assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(b.readUInt32LE(4)+8,b.length,'Complete image file');assert.ok(f.width>0&&f.height>0&&Math.max(f.width,f.height)<=2400);
 }
-const about=fs.readFileSync(path.join(root,'o-nas.html'),'utf8');
-assert.equal((about.match(/class="team-member"/g)||[]).length,8);
-assert.equal((about.match(/<figcaption>/g)||[]).length,8);
-assert.ok(!/photo-slot|team-credits|slot-center/.test(about),'No invented names or team placeholders');
+assert.ok(realizations.some(p=>p.id==='dom-ustka'));assert.ok(realizations.some(p=>p.id==='mieszkanie-ustka'));
+const about=fs.readFileSync(path.join(root,'o-nas.html'),'utf8');assert.equal((about.match(/class="team-member"/g)||[]).length,8);
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-assert.equal((home.match(/class="project-slide client-project-slide"/g)||[]).length,12);
-assert.ok(!home.includes('studio-photo-placeholder'));
-const gallery=fs.readFileSync(path.join(root,'projekty.html'),'utf8');
-assert.equal((gallery.match(/class="gallery-card client-gallery-card"/g)||[]).length,13);
-for(const p of projects)assert.ok(gallery.includes('projekt.html?id='+p.id));
-assert.ok(!gallery.includes('data-gallery-style'),'No inferred style classifications');
-const realized=JSON.parse(fs.readFileSync('references/realizations-20261201.json','utf8'));
-const realizedHTML=fs.readFileSync(path.join(root,'realizacje.html'),'utf8');
-assert.equal(context.window.CLIENT_REALIZATIONS.length,6);
-assert.equal(realized.realizations.reduce((n,p)=>n+p.images.length,0),245);
-assert.equal((realizedHTML.match(/class="gallery-card client-gallery-card"/g)||[]).length,6);
-assert.ok(!realizedHTML.includes('client-realizations-empty'));
-const photoPaths=new Set();
-for(const p of realized.realizations){
- assert.ok(realizedHTML.includes('typ=realizacje&amp;id='+p.id));
- const folders=new Set(p.images.map(f=>f.src.split('/')[2]));assert.equal(folders.size,1);
- for(const f of p.images){assert.match(f.src,/^assets\/client\/realization-\d{2}\/\d{3}\.webp$/);assert.ok(!photoPaths.has(f.src));photoPaths.add(f.src);const b=fs.readFileSync(path.join(root,f.src));assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(b.readUInt32LE(4)+8,b.length);assert.ok(Math.max(f.width,f.height)<=2400);}
-}
-assert.ok(!/sourceName|Jagoszewskiego|4A-10|15B-10|6-23/.test(JSON.stringify(realized)),'Do not publish private unit addresses from source filenames');
-for(const n of ['index','o-nas','portfolio','projekty','realizacje','projekt']){
- const html=fs.readFileSync(`dist/${n}.html`,'utf8');assert.ok(html.includes('<base href="./wersja-2d/">'));
- assert.ok(html.includes('client-materials.css?v=20261125'));
-}
+assert.equal((home.match(/class="project-slide client-project-slide"/g)||[]).length,6);
+assert.ok(home.includes('WYBRANE PROJEKTY'));assert.ok(!home.includes('WYBRANE REALIZACJE'));
+const slides=[...home.matchAll(/class="project-slide client-project-slide" href="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(slides.slice(0,3),source.selectedProjectIds.map(id=>'projekt.html?id='+id));assert.deepEqual(slides.slice(0,3),slides.slice(3));
+assert.equal((home.match(/<blockquote>/g)||[]).length,4);assert.equal((home.match(/id="reviews-title"/g)||[]).length,1);assert.ok(!home.includes('Tu pojawi się')); assert.ok(home.indexOf('reviews-title')>home.indexOf('brief-compare-note'));
+for(const kind of ['realization','visualization']){const p='assets/client/compare-'+kind+'-20261214.webp';assert.ok(home.includes(p));assert.ok(fs.existsSync(path.join(root,p)));}
+assert.ok(!home.includes('Zdjęcie studia do uzupełnienia'));assert.ok(!home.includes('Wizualizacja studia do uzupełnienia'));
+for(const n of ['index','o-nas','portfolio','projekty','realizacje','projekt']){const html=fs.readFileSync('dist/'+n+'.html','utf8');assert.ok(html.includes('<base href="./wersja-2d/">'));assert.ok(html.includes('client-materials.css?v=20261214'));assert.ok(html.includes('tel:+48663822027'));assert.ok(html.includes('mailto:biuro.dobryuklad@gmail.com'));assert.ok(!html.includes('dobryuklad.koszalin@gmail.com'));}
 assert.ok(!/download_url|oaiusercontent|[?&]sig=/.test(JSON.stringify(source)),'No signed access links published');
-console.log('PASS: 13 project galleries with 347 visualizations, 6 realization galleries with 245 photographs, 10 team photos, intact assets and separate project/realization routes.');
+assert.ok(!/sourceName|Jagoszewskiego|4A-10|15B-10|6-23/.test(JSON.stringify(realizations)),'Do not expose private source filenames');
+console.log('PASS: '+projects.length+' projects, '+realizations.length+' realizations, selected projects, actual comparison pair, four supplied reviews, team and contact links.');

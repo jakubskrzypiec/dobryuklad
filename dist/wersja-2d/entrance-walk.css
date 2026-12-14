@@ -112,3 +112,10 @@ html{scrollbar-gutter:stable}
 .walk-load-options button{background:transparent;color:#f5f0e9;border:1px solid #ffffff50;padding:12px 20px;font-size:12px}
 .walk-load-options button[hidden]{display:none}
 .walk-preloader :focus-visible{outline:2px solid #e5dbce;outline-offset:5px}
+
+/* Two visible choices at the entrance. */
+.walk-entry-actions{display:flex;align-items:center;justify-content:center;gap:26px}.walk-entry-actions .walk-skip{position:static;width:auto;height:auto;clip-path:none;overflow:visible;padding:10px 12px;min-height:48px;color:#fff;background:none;font:500 11px/1.7 'Manrope',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:0;border-bottom:1px solid #ffffff70}.walk-entry-actions button:focus-visible{outline:2px solid #fff;outline-offset:6px}@media(max-width:480px){.walk-entry-actions{gap:8px}.walk-entry-actions .walk-start{min-width:0;font-size:10px;padding:10px}.walk-entry-actions .walk-skip{font-size:10px}}
+
+.walk-entry-actions .walk-skip{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px;border:0;padding:10px 20px;letter-spacing:.14em;font-size:12px}.walk-entry-actions .walk-skip::after{content:"";height:1px;width:80px;background:#ffffff90}
+
+@media(max-width:480px){.walk-entry-actions .walk-skip{font-size:10px;padding:10px}}

@@ -264,7 +264,7 @@ function initWalk() {
     progressLabel.textContent = '0%';
     loadMessage.textContent = 'Ładujemy cały spacer. Za chwilę wejdziesz do wnętrza.';
     poster.src = `${base}opening-crop.webp`; stage.classList.remove('has-frame');
-    startButton.disabled = true; startLabel.textContent = 'Loading 0%'; setPhase('loading');
+    startButton.disabled = true; startLabel.textContent = 'Wczytywanie 0%'; setPhase('loading');
     const controller = new AbortController(); controllers.add(controller);
     const deadline = setTimeout(() => controller.abort(), 300000);
     try {
@@ -302,7 +302,7 @@ function initWalk() {
       progressLabel.textContent = '100%';
       prepared = true;
       intro.classList.remove('walk-static', 'walk-loading');
-      startButton.disabled = false; startLabel.textContent = 'Scroll down';
+      startButton.disabled = false; startLabel.textContent = 'Wejdź do wnętrza';
       current = 0; velocity = 0; draw(0); setPhase('opening');
       scrollTo({top: savedScroll, behavior: 'instant'});
       measure();
@@ -325,6 +325,7 @@ function initWalk() {
     scrollTo({ top: start + range * (1 - HOLD_RATIO) * .045, behavior: 'smooth' });
   });
   intro.querySelector('.walk-skip').addEventListener('click', () => {
+    measure();
     if (!prepared) { staticHero(); return; }
     current = target = FRAME_COUNT - 1; velocity = 0; draw(FRAME_COUNT - 1); setPhase('hero');
     scrollTo({ top: start + range * (1 - HOLD_RATIO), behavior: 'instant' });
