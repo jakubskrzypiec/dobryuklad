@@ -76,6 +76,7 @@
   const detailURL = 'projekt.html?' + (realized ? 'typ=realizacje&' : '') + 'id=';
   document.querySelector('[data-detail-prev]').href = detailURL + projects[(position + projects.length - 1) % projects.length].id;
   document.querySelector('[data-detail-next]').href = detailURL + projects[(position + 1) % projects.length].id;
+  if (realized) gallery.classList.add('realization-photos');
   const imageLabel = realized ? 'Zdjęcie' : 'Wizualizacja';
   const fragment = document.createDocumentFragment();
   project.images.forEach((frame, index) => {
